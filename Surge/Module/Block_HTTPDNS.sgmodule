@@ -6,6 +6,7 @@
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!date=2026-10-02 13:57:49
+#!updated=2026-11-29
 
 [Rule]
 DOMAIN-KEYWORD,httpdns,REJECT,extended-matching

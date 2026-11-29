@@ -1,5 +1,5 @@
 # BlockHttpDNS 分流规则
-# 更新日期：2026-10-31
+# 更新日期：2026-11-01
 # NAME: BlockHttpDNS
 # AUTHOR: blackmatrix7
 # 说明：拦截 HTTP DNS 请求(去广告)

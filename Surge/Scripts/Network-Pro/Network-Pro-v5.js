@@ -1,7 +1,7 @@
 /*
  * Surge 网络诊断雷达（Network-Pro）
  * 移植自 Egern「网络诊断雷达」Widget，改用 Surge Panel + 文字/emoji 输出
- * 更新日期：2026-11-05
+ * 更新日期：2026-11-15
  *
  * 检测项：本地网络、当前代理（出口/ISP/位置/纯净度/延迟/NAT）、DNS、IPv4/IPv6
  * 输出：Surge Panel（$done title/content/icon）

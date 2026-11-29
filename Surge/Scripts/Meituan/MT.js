@@ -1,3 +1,4 @@
+// 更新时间：2026-11-04
 // 来源频道：https://t.me/XiaoManWangMingTianYa
 // 本脚本由 XiaoMan 提供，仅供个人学习研究使用
 

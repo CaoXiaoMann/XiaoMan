@@ -21,18 +21,21 @@ XiaoMan/
 │       ├── JinRiYouJia/    # 全国油价查询
 │       └── CheLaiLe/       # 车来了公交实时查询
 ├── Surge/                  # Surge 模块、规则集、脚本
-│   ├── Module/             # 通用模块（广告平台拦截 / DNS 增强 / HTTPDNS 拦截）
-│   │   ├── AdBlock.sgmodule
-│   │   ├── Fries-DNS-Enhanced.sgmodule
-│   │   └── HTTPDNS.sgmodule
+│   ├── Module/             # 通用模块（广告拦截 / HTTPDNS 拦截 / 去广告）
+│   │   ├── BlockAdvertisers.sgmodule
+│   │   ├── Block_HTTPDNS.sgmodule
+│   │   ├── HTTPDNS.sgmodule
+│   │   └── Remove_ads_by_keli.sgmodule
 │   ├── Rule/               # 分流规则集（Surge RULE-SET 格式，与 Egern/Rule 对齐）
-│   │   └── <名称>/<名称>.list   # 25 个规则集（Apple/Google/YouTube/China/GlobalMedia…）
+│   │   └── <名称>/<名称>.list   # 26 个规则集（Apple/Google/YouTube/China/GlobalMedia…）
 │   └── Scripts/            # Surge 脚本与模块（每个独立文件夹）
 │       ├── BiliBili/       # 哔哩哔哩去广告
 │       ├── CheLaiLe/       # 车来了去广告
+│       ├── DualSubs/       # DualSubs YouTube 双订阅
 │       ├── Goofish/        # 闲鱼去广告
 │       ├── HeiLiao/        # 黑料网去广告（网页横幅/弹窗）
 │       ├── HeiLiaoBuDaYang/# 黑料不打烊去广告（保护视频正文）
+│       ├── LocalDevVPN/    # 侧载签名回环（SideStore）
 │       ├── Meituan/        # 美团 App 去广告/精简
 │       ├── Network-Pro/    # 网络诊断雷达面板（Surge 版）
 │       ├── PDD/            # 拼多多去广告（PDD 屏蔽买菜/百亿 + PDD2 保留）
@@ -94,6 +97,9 @@ https://raw.githubusercontent.com/CaoXiaoMann/XiaoMan/main/Egern/Scripts/Network
 
 ## 📢 更新日志
 
+- **2026/11/29** - **全仓库更新时间标注**：公开仓库 + 私库所有配置/分流/脚本文件顶部添加更新时间标注（按各文件最后提交日期）；补全 Surge Scripts 各子目录 README 说明
+- **2026/11/22** - **新增新加坡自建节点**：Snell v6 + AnyTLS 双协议出口（`VPS-Snell6-备用` / `VPS-AnyTLS-备用`），加入 Proxy/Telegram/YouTube/TikTok 组；移除无法连通的东京自建 vless 节点
+- **2026/11/19** - **私库配置同步**：云端私库分离式配置同步到本地，东京自建 vless 恢复（Surge 升级支持 vless）；新增 DualSubs/LocalDevVPN 等模块
 - **2026/11/15** - **PDD2 模块上线**：拼多多去广告保留版（Yi-r8 原版，保留多多买菜/百亿补贴入口），与 PDD 屏蔽版二选一；补屏蔽个人中心 200 元补贴横幅
 - **2026/11/15** - **PDD 回退钱包隐藏**：撤销 `delpaths(["wallet"])`，多多钱包恢复显示
 - **2026/11/14** - **车来了去广告更新**：新增阿里广告 IP 段屏蔽（`8.134.241.0/24` + 轮换 IP），去除首页 banner

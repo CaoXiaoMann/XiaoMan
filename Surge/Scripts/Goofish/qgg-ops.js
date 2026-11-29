@@ -1,3 +1,4 @@
+// 更新时间：2026-11-04
 // QuGuangGao 通用处理脚本（Surge 原生 http-request / http-response）
 // 由 .sgmodule 通过 argument 传入 base64url 编码的操作表，复刻 Loon 的
 // response.json.delete / json.replace / body.mock / body.replace 等内置操作。
