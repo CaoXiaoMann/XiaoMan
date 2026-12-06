@@ -1,4 +1,13 @@
-// 更新时间：2026-11-05
+// 更新时间：2026-12-06
+// 治本：广告系统配置接口 → 清空广告位数据。
+// heiliao.com/api/ssp/config 返回广告位列表，页面据此渲染横幅/浮窗广告；
+// 清空后页面拿不到广告数据，DOM 删除逻辑作为兜底。
+var reqUrl = $request.url || '';
+if (reqUrl.indexOf('/api/ssp/config') >= 0) {
+  $done({ body: '{}' });
+  return;
+}
+
 let body = $response.body;
 
 if (/<\/head>/.test(body) && body.indexOf('hl-kill-ads') < 0) {
