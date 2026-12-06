@@ -1,0 +1,41 @@
+#!name=黑料网去广告 v2
+#!desc=规则级拦截广告域 + URL Rewrite 清空广告接口 + 脚本 DOM 删除。全部走模块注入，确保生效。
+#!category=XiaoMan
+#!system=iOS
+#!date=2026-12-06
+#!author=XiaoMan
+
+[Rule]
+# 黑料网：拦截广告图片 CDN + 赌博落地页（规则级 REJECT，优先于其他规则）
+DOMAIN-SUFFIX,vojggi.cn,REJECT
+DOMAIN-SUFFIX,w2x3m.top,REJECT
+DOMAIN-SUFFIX,s1a9gkg.top,REJECT
+DOMAIN-SUFFIX,xjtgrnir.cn,REJECT
+DOMAIN-SUFFIX,fkpjyp.com,REJECT
+DOMAIN-SUFFIX,cehmr.com,REJECT
+DOMAIN-SUFFIX,28913743.com,REJECT
+DOMAIN-SUFFIX,25039890.com,REJECT
+DOMAIN-SUFFIX,03302654.com,REJECT
+DOMAIN-SUFFIX,y2e1z9x3.top,REJECT
+DOMAIN-SUFFIX,v8q2k7f9.top,REJECT
+DOMAIN-SUFFIX,edxpg29.vip,REJECT
+DOMAIN-KEYWORD,gwul,REJECT
+DOMAIN-SUFFIX,3223.bet,REJECT
+DOMAIN-SUFFIX,9521.com,REJECT
+DOMAIN-SUFFIX,8319.com,REJECT
+DOMAIN-SUFFIX,9212.com,REJECT
+DOMAIN-SUFFIX,0158.cc,REJECT
+DOMAIN-SUFFIX,95.gg,REJECT
+
+[URL Rewrite]
+# 黑料网：清空广告数据接口（本地直接返回空数据，不请求服务器）
+^https?://heiliao\.com/api/ssp/config$ data-type=base64 data=eyJjb2RlIjoyMDAsImRhdGEiOnsiYWRfc2xvdHMiOltdfX0= status-code=200 header="Content-Type: application/json; charset=utf-8|Cache-Control: no-store"
+^https?://heiliao\.com/html/pgx-feed\.json$ data-type=base64 data=W10= status-code=200 header="Content-Type: application/json; charset=utf-8|Cache-Control: no-store"
+^https?://heiliao\.com/html/popup-feed\.json$ data-type=base64 data=W10= status-code=200 header="Content-Type: application/json; charset=utf-8|Cache-Control: no-store"
+
+[MITM]
+hostname = %APPEND% heiliao.com, *.heiliao.com, 18hlw.com, *.18hlw.com, api*.hlwapi*.com
+
+[Script]
+黑料网页去广告V2 = type=http-response,pattern=^https?:\/\/heiliao\.com\/.*$,script-path=https://cdn.jsdelivr.net/gh/CaoXiaoMann/XiaoMan@main/Surge/Test/web-v7.js,requires-body=1,max-size=5242880,timeout=30
+黑料App去广告V2 = type=http-response,pattern=^https:\/\/api(\d+)?\.hlwapi(\d+)?\.com\/.*$,script-path=https://cdn.jsdelivr.net/gh/CaoXiaoMann/XiaoMan@main/Surge/Test/web-v7.js,requires-body=1,max-size=-1,timeout=30
