@@ -18,7 +18,11 @@ if (/<\/head>/.test(body) && body.indexOf('hl-kill-ads') < 0) {
   // 广告关键词（赌博/色情推广）
   var AD_RE = /约炮|直约|情趣|春药|乖乖水|娱乐城|棋牌|开元|PG电子|直营|博彩|彩票|性药|催情/i;
   // 广告链接域名特征（图片横幅的 <a href> 指向这些赌博域名，无文字也能匹配）
-  var AD_LINK_RE = /(9521|3223|8319|9212|0158|95\.gg|\.bet\/|\.cc\/|\.gg\/|gwul\d+\.vip|y2e1z9x3|28913743|edxpg29|PG电子|PG娱乐|开元棋牌|九五娱乐|娱乐城|棋牌|博彩)/i;
+  var AD_LINK_RE = /(9521|3223|8319|9212|0158|95\.gg|\.bet\/|\.cc\/|\.gg\/|gwul\d+\.vip|y2e1z9x3|28913743|edxpg29|vojggi|w2x3m|s1a9gkg|xjtgrnir|PG电子|PG娱乐|开元棋牌|九五娱乐|娱乐城|棋牌|博彩)/i;
+  // 广告图片 CDN 域名（按 img src 直接删图，比删链接更彻底；pic.vojggi.cn 是主要广告图库）
+  // 覆盖抓包得到的全部广告域：vojggi/w2x3m/s1a9gkg/xjtgrnir（图库+跟踪）、gwul/y2e1z9x3/edxpg29（落地页）、
+  // fkpjyp/cehmr/v8q2k7f9/03302654/25039890（本轮新增的随机串广告域）
+  var AD_IMG_RE = /(vojggi\.cn|w2x3m\.top|s1a9gkg\.top|xjtgrnir\.cn|gwul\d+\.vip|y2e1z9x3|edxpg29|fkpjyp\.com|cehmr\.com|v8q2k7f9|03302654|25039890)/i;
   function kill(){
     // a) 删底部横幅
     ['.addbox','.add-box','.add_box','#addbox','.add-to-home','.addhome'].forEach(function(s){
@@ -48,6 +52,15 @@ if (/<\/head>/.test(body) && body.indexOf('hl-kill-ads') < 0) {
         if (/ad|banner|promote|gg|swipe|slide|slider/i.test(cn) || p.children.length === 1) { el = p; } else break;
       }
       el.remove();
+    });
+    // f) 删广告图片（按 img src 域名直接删图，最彻底——pic.vojggi.cn 等广告图库的图全删）
+    // 比按链接删更彻底：图片广告不一定被 <a> 包裹，直接删 img 及其最近容器
+    document.querySelectorAll('img').forEach(function(el){
+      var src = el.src || '';
+      if (AD_IMG_RE.test(src)) {
+        var box = el.closest('a,div,section,figure,li') || el;
+        box.remove();
+      }
     });
   }
   kill();
