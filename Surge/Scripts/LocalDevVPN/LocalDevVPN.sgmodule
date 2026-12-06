@@ -1,0 +1,5 @@
+#!updated=2026-11-29
+#!name=侧载签名回环 2
+#!desc=surge 版 LocalDevVPN
+[IP Rewrite]
+10.7.0.1 = reflect

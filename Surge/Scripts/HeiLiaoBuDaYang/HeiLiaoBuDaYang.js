@@ -1,3 +1,4 @@
+// 更新时间：2026-11-15
 let body = $response.body;
 
 // 黑料不打烊去广告（Surge 版，参考 luestr 油猴脚本，保护视频/正文）

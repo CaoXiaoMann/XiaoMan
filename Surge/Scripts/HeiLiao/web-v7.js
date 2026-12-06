@@ -1,3 +1,4 @@
+// 更新时间：2026-11-05
 let body = $response.body;
 
 if (/<\/head>/.test(body) && body.indexOf('hl-kill-ads') < 0) {

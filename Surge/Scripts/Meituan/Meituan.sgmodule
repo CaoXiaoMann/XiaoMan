@@ -3,6 +3,7 @@
 #!desc=美团 App 去广告/精简（46 拦截规则 + 8 脚本），脚本自托管至 XiaoMan 仓库
 #!category=XiaoMan
 #!date=2026-11-04 12:30:00
+#!updated=2026-11-04
 # 上游来源：muktsoen/SurgeRules MT.sgmodule（每日自动同步）
 # 更新日期：2026-11-01
 

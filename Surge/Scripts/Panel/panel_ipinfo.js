@@ -1,3 +1,4 @@
+// 更新时间：2026-11-12
 // IP 纯净度详细面板
 $httpClient.get({
   url: 'http://ip-api.com/json/?fields=status,country,countryCode,regionName,city,isp,org,as,hosting,proxy,query'

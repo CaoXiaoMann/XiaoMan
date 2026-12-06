@@ -1,3 +1,4 @@
+#!updated=2026-11-12
 #!name=IP 纯净度检测
 #!desc=多源并发检测指定策略组节点的出口 IP 纯净度（规则法，RULE-SET 控制检测域名走指定策略组）。Scamalytics 真实评分+黑名单/代理检测，参数填 key 启用，无 key 降级 ip-api 估算。
 #!author=mickeu
