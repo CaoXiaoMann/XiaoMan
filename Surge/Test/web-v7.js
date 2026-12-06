@@ -64,8 +64,9 @@ if (body.indexOf('hl-kill-ads') < 0) {
   var js = `<script id="hl-kill-ads">
 (function(){
   var AD_RE=/约炮|直约|情趣|春药|乖乖水|娱乐城|棋牌|开元|PG电子|直营|博彩|彩票|性药|催情|同城速配|迷翻|最新网址|立即抢|速配/i;
-  var AD_LINK_RE=/(9521|3223|8319|9212|0158|95\\.gg|\\.bet\\/|\\.cc\\/|\\.gg\\/|gwul\\d+\\.vip|y2e1z9x3|28913743|edxpg29|vojggi|w2x3m|s1a9gkg|xjtgrnir|PG电子|开元棋牌|九五娱乐|娱乐城|棋牌|博彩)/i;
-  var AD_IMG_RE=/(vojggi\\.cn|w2x3m\\.top|s1a9gkg\\.top|xjtgrnir\\.cn|gwul\\d+\\.vip|y2e1z9x3\\.top|28913743\\.com|edxpg29\\.vip|fkpjyp\\.com|cehmr\\.com|v8q2k7f9\\.top|03302654\\.com|25039890\\.com)/i;
+  var AD_LINK_RE=/(9521|3223|8319|9212|0158|95\\.gg|\\.bet\\/|\\.cc\\/|\\.gg\\/|gwul\\d+\\.vip|y2e1z9x3|28913743|edxpg29|hlwi\\d+\\.com|ngazdwbw\\.cc|decgawrn\\.cc|bqaiygzk\\.cc|bestebft\\.cc|gliqgvog\\.cc|glmvotmp\\.cc|cghhqca\\.cc|kvlwnotoh\\.cc|dxr36\\.com|zydjznect\\.cc|PG电子|开元棋牌|九五娱乐|娱乐城|棋牌|博彩)/i;
+  // 广告图：黑料网把广告图放在 /upload_01/xiao/ 路径下（区别于正文缩略图 /upload/upload/）
+  var AD_IMG_RE=/pic\\.vojggi\\.cn\\/upload_01\\/xiao\\//i;
   function kill(){
     var d=document;
     d.querySelectorAll('.addbox,.add-box,.add_box,.add-to-home,.addhome,.addhome-bar,.addhome-banner,.download-banner,.pwa-banner,.pwa-install,.install-app,#addbox,.bottom-banner,.fixed-bottom,.van-popup--center').forEach(function(e){e.remove()});

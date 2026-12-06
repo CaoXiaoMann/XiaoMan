@@ -1,13 +1,13 @@
 #!name=黑料网去广告 v2
-#!desc=规则级拦截广告域 + URL Rewrite 清空广告接口 + 脚本 DOM 删除。全部走模块注入，确保生效。
+#!desc=规则级拦截广告跳转域 + 脚本删广告图/清接口 + DOM 删除。pic.vojggi.cn 是文章缩略图CDN勿拦。
 #!category=XiaoMan
 #!system=iOS
 #!date=2026-12-06
 #!author=XiaoMan
 
 [Rule]
-# 黑料网：拦截广告图片 CDN + 赌博落地页（规则级 REJECT，优先于其他规则）
-DOMAIN-SUFFIX,vojggi.cn,REJECT
+# 黑料网：拦截赌博落地页 + 广告跳转域（规则级 REJECT，优先于其他规则）
+# 注意：pic.vojggi.cn 是文章缩略图/正文图 CDN，绝不能 REJECT（否则页面图片全挂）
 DOMAIN-SUFFIX,w2x3m.top,REJECT
 DOMAIN-SUFFIX,s1a9gkg.top,REJECT
 DOMAIN-SUFFIX,xjtgrnir.cn,REJECT
@@ -26,6 +26,16 @@ DOMAIN-SUFFIX,8319.com,REJECT
 DOMAIN-SUFFIX,9212.com,REJECT
 DOMAIN-SUFFIX,0158.cc,REJECT
 DOMAIN-SUFFIX,95.gg,REJECT
+DOMAIN-SUFFIX,ngazdwbw.cc,REJECT
+DOMAIN-SUFFIX,decgawrn.cc,REJECT
+DOMAIN-SUFFIX,bqaiygzk.cc,REJECT
+DOMAIN-SUFFIX,bestebft.cc,REJECT
+DOMAIN-SUFFIX,gliqgvog.cc,REJECT
+DOMAIN-SUFFIX,glmvotmp.cc,REJECT
+DOMAIN-SUFFIX,cghhqca.cc,REJECT
+DOMAIN-SUFFIX,kvlwnotoh.cc,REJECT
+DOMAIN-SUFFIX,dxr36.com,REJECT
+DOMAIN-SUFFIX,zydjznect.cc,REJECT
 
 [MITM]
 hostname = %APPEND% heiliao.com, *.heiliao.com, 18hlw.com, *.18hlw.com, api*.hlwapi*.com
