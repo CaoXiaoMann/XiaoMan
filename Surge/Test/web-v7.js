@@ -18,7 +18,7 @@ if (/<\/head>/.test(body) && body.indexOf('hl-kill-ads') < 0) {
   // 广告关键词（赌博/色情推广）
   var AD_RE = /约炮|直约|情趣|春药|乖乖水|娱乐城|棋牌|开元|PG电子|直营|博彩|彩票|性药|催情/i;
   // 广告链接域名特征（图片横幅的 <a href> 指向这些赌博域名，无文字也能匹配）
-  var AD_LINK_RE = /(9521|3223|8319|9212|0158|95\.gg|\.bet\/|\.cc\/|\.gg\/|PG电子|PG娱乐|开元棋牌|九五娱乐|娱乐城|棋牌|博彩)/i;
+  var AD_LINK_RE = /(9521|3223|8319|9212|0158|95\.gg|\.bet\/|\.cc\/|\.gg\/|gwul\d+\.vip|y2e1z9x3|28913743|edxpg29|PG电子|PG娱乐|开元棋牌|九五娱乐|娱乐城|棋牌|博彩)/i;
   function kill(){
     // a) 删底部横幅
     ['.addbox','.add-box','.add_box','#addbox','.add-to-home','.addhome'].forEach(function(s){
