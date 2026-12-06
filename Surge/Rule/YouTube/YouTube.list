@@ -3,15 +3,13 @@
 # AUTHOR: MagicRule
 # REPO: https://magicrule.pages.dev
 # UPDATED: 2026-08-27 09:57:32
-# DOMAIN: 3
+# DOMAIN: 1
 # DOMAIN-SUFFIX: 181
 # DOMAIN-KEYWORD: 1
 # USER-AGENT: 2
 # IP-CIDR: 2
 # IP-CIDR6: 1
 
-DOMAIN,youtubei.googleapis.com
-DOMAIN,yt3.ggpht.com
 DOMAIN,yt3.googleusercontent.com
 DOMAIN-SUFFIX,ads.youtube.com
 DOMAIN-SUFFIX,ggpht.cn
