@@ -2,9 +2,10 @@
 // 黑料网去广告 + 广告特征诊断回传
 // 诊断：从 HTML 源码正则提取广告元素特征，$httpClient 回传到本地分析服务
 
-// 治本：广告系统配置接口清空
+// 治本：广告系统配置接口清空（Surge 脚本机制，替代 Loon data-type=base64 URL Rewrite）
 var reqUrl = $request.url || '';
-if (reqUrl.indexOf('/api/ssp/config') >= 0) { $done({ body: '{}' }); return; }
+if (reqUrl.indexOf('/api/ssp/config') >= 0) { $done({ body: '{"code":200,"data":{"ad_slots":[]}}' }); return; }
+if (reqUrl.indexOf('/html/pgx-feed.json') >= 0 || reqUrl.indexOf('/html/popup-feed.json') >= 0) { $done({ body: '[]' }); return; }
 
 var body = $response.body;
 if (!/<\/head>/.test(body)) { $done({ body: body }); return; }

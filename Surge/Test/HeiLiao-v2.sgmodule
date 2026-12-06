@@ -27,12 +27,6 @@ DOMAIN-SUFFIX,9212.com,REJECT
 DOMAIN-SUFFIX,0158.cc,REJECT
 DOMAIN-SUFFIX,95.gg,REJECT
 
-[URL Rewrite]
-# 黑料网：清空广告数据接口（本地直接返回空数据，不请求服务器）
-^https?://heiliao\.com/api/ssp/config$ data-type=base64 data=eyJjb2RlIjoyMDAsImRhdGEiOnsiYWRfc2xvdHMiOltdfX0= status-code=200 header="Content-Type: application/json; charset=utf-8|Cache-Control: no-store"
-^https?://heiliao\.com/html/pgx-feed\.json$ data-type=base64 data=W10= status-code=200 header="Content-Type: application/json; charset=utf-8|Cache-Control: no-store"
-^https?://heiliao\.com/html/popup-feed\.json$ data-type=base64 data=W10= status-code=200 header="Content-Type: application/json; charset=utf-8|Cache-Control: no-store"
-
 [MITM]
 hostname = %APPEND% heiliao.com, *.heiliao.com, 18hlw.com, *.18hlw.com, api*.hlwapi*.com
 
