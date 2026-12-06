@@ -2,21 +2,16 @@
 # AUTHOR: MagicRule
 # REPO: https://magicrule.pages.dev
 # UPDATED: 2026-10-29 11:13:46
-# DOMAIN: 10
+# DOMAIN: 5
 # DOMAIN-SUFFIX: 23
 # DOMAIN-KEYWORD: 4
 # USER-AGENT: 1
 # IP-CIDR: 1
 # PROCESS-NAME: 1
 
-DOMAIN,adeventtracker.spotify.com
-DOMAIN,adstudio-assets.scdn.co
-DOMAIN,audio-ak-spotify-com.akamaized.net
 DOMAIN,audio4-ak-spotify-com.akamaized.net
-DOMAIN,bloodhound.spotify.com
 DOMAIN,cdn-spotify-experiments.conductrics.com
 DOMAIN,heads-ak-spotify-com.akamaized.net
-DOMAIN,heads4-ak-spotify-com.akamaized.net
 DOMAIN,spotify.map.fastly.net
 DOMAIN,spotify.map.fastlylb.net
 DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net

@@ -3,9 +3,7 @@
 
 DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net
 DOMAIN,btrace.qq.com
-DOMAIN,dldir1.qq.com
 DOMAIN,slife.xy-asia.com
-DOMAIN,soup.v.qq.com
 DOMAIN,vweixinf.tc.qq.com
 DOMAIN,weixin110.qq.com
 DOMAIN,wup.imtt.qq.com
@@ -33,7 +31,6 @@ DOMAIN-SUFFIX,weixin.com
 DOMAIN-SUFFIX,weixin.qq.com
 DOMAIN-SUFFIX,wx.gtimg.com
 DOMAIN-SUFFIX,wx.qq.com
-DOMAIN-SUFFIX,wxs.qq.com
 DOMAIN-SUFFIX,yun-hl.3g.qq.com
 IP-CIDR,111.30.160.0/20,no-resolve
 IP-CIDR,112.53.11.0/24,no-resolve
@@ -115,8 +112,5 @@ DOMAIN,weixinbridge.com
 DOMAIN,wx.qcloud.com
 DOMAIN,wxpay.qq.com
 DOMAIN-SUFFIX,wxqcloud.qq.com
-DOMAIN,dns.weixin.qq.com
 
 # 裸域精确直连（防 SUFFIX 裸域匹配波动）
-DOMAIN,qlogo.cn
-DOMAIN,qpic.cn
