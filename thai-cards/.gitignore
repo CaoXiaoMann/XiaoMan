@@ -1,0 +1,7 @@
+audio/lib/
+site/
+node_modules/
+*.pyc
+__pycache__/
+build/fail.json
+build/slow.log

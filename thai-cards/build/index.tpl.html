@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<title>泰语生活词卡 · __N__ 条</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1b1a17;--sub:#7c766a;--line:#e5dfd2;--acc:#b3541e;--acc2:#8a3f12;--soft:#f6e9dd}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);max-width:760px;margin:0 auto;
+ font-family:-apple-system,"PingFang SC","Noto Sans CJK SC","Noto Sans Thai",sans-serif;
+ padding:0 14px 120px}
+header{position:sticky;top:0;z-index:8;background:rgba(244,241,234,.96);backdrop-filter:blur(10px);
+ margin:0 -14px;padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0;font-weight:750;letter-spacing:.02em}
+h1 small{font-weight:500;color:var(--sub);font-size:11.5px;margin-left:6px}
+.toolbar{display:flex;gap:8px;margin-top:9px}
+.search{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:11px;
+ padding:9px 12px;font-size:14px;font-family:inherit;color:var(--ink);outline:none}
+.search:focus{border-color:var(--acc)}
+.btn{font-family:inherit;border:none;cursor:pointer;border-radius:11px;font-size:13px;font-weight:650;
+ padding:9px 12px;background:var(--acc);color:#fff;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid #e7cdb8}
+.btn:disabled{opacity:.45}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:9px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;
+ padding:5px 10px;font-size:12px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.all{background:var(--soft);color:var(--acc2);border-color:#ecd3bd}
+.chip.all.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+h2{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--acc2);letter-spacing:.08em;
+ margin:22px 2px 8px;font-weight:700}
+h2 b{font-size:11px;color:var(--sub);letter-spacing:0;font-weight:500}
+.grow{flex:1;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;
+ margin-bottom:8px;transition:border-color .15s,box-shadow .15s}
+.card.on{border-color:var(--acc);box-shadow:0 6px 18px rgba(179,84,30,.13)}
+.top{display:flex;align-items:flex-start;gap:10px}
+main{flex:1;min-width:0}
+.th{font-size:27px;line-height:1.3;font-weight:600;font-family:"Noto Sans Thai","Leelawadee UI",-apple-system,sans-serif;
+ word-break:break-word}
+.ro{font-size:12.5px;color:var(--acc);margin-top:1px;font-family:ui-monospace,"SF Mono",Menlo,monospace;word-break:break-all}
+.zh{font-size:13.5px;margin-top:3px;color:#3d3931}
+.ex{font-size:13px;color:var(--sub);margin-top:7px;line-height:1.5}
+.ex .th2{font-family:"Noto Sans Thai",sans-serif;color:#5a5446}
+.ex .ez{display:block;font-size:11.5px;margin-top:1px}
+.star{flex:none;width:30px;height:44px;border:none;background:none;color:#d7cfc0;font-size:17px;cursor:pointer;padding:0}
+.star.on{color:#e0a320}
+.play{flex:none;width:44px;height:44px;border-radius:50%;border:none;background:var(--soft);color:var(--acc);
+ font-size:15px;display:grid;place-items:center;cursor:pointer;margin-top:2px}
+.card.on .play{background:var(--acc);color:#fff}
+.exbtn{font-size:11.5px;color:var(--acc);background:none;border:none;padding:3px 0 0;cursor:pointer;font-family:inherit}
+.empty{text-align:center;color:var(--sub);font-size:13px;padding:40px 0}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(255,253,249,.97);
+ backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+ display:none;gap:10px;align-items:center;max-width:760px;margin:0 auto}
+.player.show{display:flex}
+.player .info{flex:1;min-width:0}
+.player .ti{font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .pi{font-size:11px;color:var(--sub)}
+.player .ctrl{display:flex;gap:6px}
+.ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);
+ font-size:14px;display:grid;place-items:center;cursor:pointer}
+.ic.main{background:var(--acc);color:#fff;border-color:var(--acc);width:46px;height:46px}
+.tip{font-size:11px;color:var(--sub);text-align:center;margin-top:14px;line-height:1.7}
+.pill{position:fixed;right:12px;bottom:76px;background:var(--ink);color:#fff;border-radius:999px;padding:7px 12px;
+ font-size:12px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10}
+.pill.show{opacity:.92}
+</style>
+</head>
+<body>
+<header>
+  <h1>泰语生活词卡<small>__N__ 条 · __NCAT__ 个场景 · 真人级 TTS</small></h1>
+  <div class="toolbar">
+    <input class="search" id="q" type="search" placeholder="搜泰语 / 罗马音 / 中文">
+    <button class="btn" id="playAll">▶ 连播</button>
+    <button class="btn ghost" id="stop">停</button>
+  </div>
+  <div class="chips" id="cats"></div>
+</header>
+<main id="list"></main>
+<div class="tip">发音：微软 Edge TTS 多语种女声（泰语内容，长句完整）· 点卡片听词 · 点例句行听例句 · 浏览器会缓存音频，第二次打开几乎不用流量</div>
+<div class="player" id="player">
+  <div class="info"><div class="ti" id="pTitle"></div><div class="pi" id="pPos">—</div></div>
+  <div class="ctrl">
+    <button class="ic" id="prev">‹</button>
+    <button class="ic main" id="pp">❚❚</button>
+    <button class="ic" id="next">›</button>
+  </div>
+</div>
+<div class="pill" id="pill"></div>
+<audio id="au" preload="auto"></audio>
+<script src="data.js?v=__VER__"></script>
+<script>
+(function(){
+  var D = window.THAI_DATA, ITEMS = D.items, CATS = D.cats;
+  var list = document.getElementById('list'), chips = document.getElementById('cats');
+  var q = document.getElementById('q'), au = document.getElementById('au');
+  var player = document.getElementById('player'), pTitle = document.getElementById('pTitle');
+  var pPos = document.getElementById('pPos'), pill = document.getElementById('pill');
+  var activeCat = '', playSeq = null, playIdx = -1, playing = false, queue = [], cur = null;
+  var FAV = {};
+  try { FAV = JSON.parse(localStorage.getItem('thai_fav') || '{}'); } catch(e){ FAV = {}; }
+  function saveFav(){ try{ localStorage.setItem('thai_fav', JSON.stringify(FAV)); }catch(e){} }
+  var byCat = {}; ITEMS.forEach(function(it,i){ it._i = i; (byCat[it.c] = byCat[it.c] || []).push(it); });
+
+  // 分类胶囊
+  var allChip = document.createElement('button');
+  allChip.className = 'chip all on'; allChip.textContent = '全部 ' + ITEMS.length;
+  allChip.onclick = function(){ activeCat=''; render(); };
+  chips.appendChild(allChip);
+  CATS.forEach(function(c){
+    var b = document.createElement('button');
+    b.className = 'chip'; b.dataset.k = c.k; b.textContent = c.k + ' ' + c.n + ' ' + c.c;
+    b.onclick = function(){ activeCat = (activeCat===c.k ? '' : c.k); render(); };
+    chips.appendChild(b);
+  });
+  var favChip = document.createElement('button');
+  favChip.className = 'chip'; favChip.id = 'favchip'; favChip.textContent = '★ 收藏';
+  favChip.onclick = function(){ activeCat = (activeCat==='fav' ? '' : 'fav'); render(); };
+  chips.insertBefore(favChip, chips.children[1] || null);
+
+  function s2t(s){
+    var D={'à':'a','á':'a','â':'a','ǎ':'a','ā':'a','è':'e','é':'e','ê':'e','ě':'e','ē':'e',
+           'ì':'i','í':'i','î':'i','ǐ':'i','ī':'i','ò':'o','ó':'o','ô':'o','ǒ':'o','ō':'o',
+           'ù':'u','ú':'u','û':'u','ǔ':'u','ū':'u'};
+    return s.replace(/[àǎáâāèěéêēìǐíîīòǒóôōùǔúûū]/g, function(c){ return D[c]; }).replace(/-/g, ' ');
+  }
+  function match(it, s){
+    if(!s) return true;
+    s = s.toLowerCase();
+    return it.t.toLowerCase().indexOf(s)>=0 || it.r.toLowerCase().indexOf(s)>=0 ||
+           s2t(it.r.toLowerCase()).indexOf(s2t(s))>=0 ||
+           it.z.toLowerCase().indexOf(s)>=0 || (it.e||'').toLowerCase().indexOf(s)>=0 ||
+           (it.ez||'').toLowerCase().indexOf(s)>=0;
+  }
+
+  function card(it){
+    var d = document.createElement('div'); d.className = 'card'; d.dataset.i = it._i;
+    var main = document.createElement('div'); main.className = 'top';
+    var box = document.createElement('div'); box.className='grow';
+    var th = document.createElement('div'); th.className='th'; th.textContent = it.t;
+    var ro = document.createElement('div'); ro.className='ro'; ro.textContent = it.r;
+    var zh = document.createElement('div'); zh.className='zh'; zh.textContent = it.z;
+    box.appendChild(th); box.appendChild(ro); box.appendChild(zh);
+    var star = document.createElement('button'); star.className='star'+(FAV[it.t]?' on':''); star.textContent='★';
+    star.title='收藏'; star.onclick = function(ev){ ev.stopPropagation(); FAV[it.t] = !FAV[it.t]; if(!FAV[it.t]) delete FAV[it.t]; saveFav(); star.classList.toggle('on', !!FAV[it.t]); };
+    var pb = document.createElement('button'); pb.className='play'; pb.textContent='▶';
+    pb.onclick = function(ev){ ev.stopPropagation(); playOne(it); };
+    var wrap = document.createElement('div'); wrap.style.display='contents';
+    main.appendChild(box); main.appendChild(star); main.appendChild(pb);
+    main.onclick = function(){ playOne(it); };
+    d.appendChild(main);
+    if(it.e){
+      var ex = document.createElement('div'); ex.className='ex';
+      var t2 = document.createElement('span'); t2.className='th2'; t2.textContent = it.e;
+      var ez = document.createElement('span'); ez.className='ez'; ez.textContent = it.ez;
+      var eb = document.createElement('button'); eb.className='exbtn'; eb.textContent='🔊 听例句';
+      eb.onclick = function(ev){ ev.stopPropagation(); if(it.b) playFile(it.b, it.t, '例句'); };
+      ex.appendChild(t2); ex.appendChild(ez); ex.appendChild(eb);
+      d.appendChild(ex);
+    }
+    return d;
+  }
+
+  function render(){
+    list.innerHTML = '';
+    var s = q.value.trim();
+    [allChip].concat(Array.prototype.slice.call(chips.children,1)).forEach(function(c){
+      c.classList.toggle('on', c===allChip ? activeCat==='' : (c.dataset.k ? c.dataset.k===activeCat : activeCat==='fav'));
+    });
+    var cats;
+    if(activeCat==='fav'){ cats = [{k:'fav', n:'收藏'}]; byCat['fav'] = ITEMS.filter(function(it){ return FAV[it.t]; }); }
+    else cats = activeCat ? [{k:activeCat, n:(CATS.filter(function(c){return c.k===activeCat})[0]||{}).n}] : CATS;
+    var n = 0, frag = document.createDocumentFragment();
+    cats.forEach(function(c){
+      var arr = (byCat[c.k]||[]).filter(function(it){ return match(it, s); });
+      if(!arr.length) return;
+      n += arr.length;
+      var h = document.createElement('h2'); h.innerHTML = c.k + ' ' + c.n + ' <b>' + arr.length + '</b>';
+      frag.appendChild(h);
+      arr.forEach(function(it){ frag.appendChild(card(it)); });
+    });
+    list.appendChild(frag);
+    if(!n){ var e=document.createElement('div'); e.className='empty'; e.textContent='没有找到 · 换个关键词试试'; list.appendChild(e); }
+  }
+  q.addEventListener('input', function(){ clearTimeout(q._t); q._t = setTimeout(render, 120); });
+
+  // 播放
+  function markFile(name){
+    document.querySelectorAll('.card').forEach(function(c){ c.classList.remove('on'); });
+    if(!name) return;
+    var it = cur && cur.item;
+    if(!it) return;
+    var card = list.querySelector('.card[data-i="'+it._i+'"]');
+    if(card) card.classList.add('on');
+  }
+  function src(name){ return 'audio/' + name; }
+  function playFile(name, title, kind){
+    stopSeq();
+    cur = { item: cur && cur.item, name: name };
+    au.src = src(name);
+    pTitle.textContent = title || '';
+    pPos.textContent = kind || '单词';
+    player.classList.add('show');
+    playing = true;
+    au.play().catch(function(){ pill.textContent='点一下页面再播放'; pill.classList.add('show'); setTimeout(function(){pill.classList.remove('show');},1800); });
+  }
+  function playOne(it){
+    cur = { item: it, name: it.a };
+    au.src = src(it.a);
+    pTitle.textContent = it.t;
+    pPos.textContent = it.z;
+    player.classList.add('show');
+    playing = true;
+    markFile();
+    au.play().catch(function(){});
+  }
+  function stopSeq(){ queue = []; playSeq = null; playIdx = -1; }
+  function jump(step){
+    if(!playSeq) return;
+    while(playSeq[0] !== cur && playSeq.length) playSeq.shift();
+    var curI = cur && cur.item ? cur.item._i : -1;
+    var pos = 0;
+    for(var k=0;k<playSeq.length;k++){ if(playSeq[k]._i === curI){ pos=k; break; } }
+    var nx = playSeq[Math.max(0, Math.min(playSeq.length-1, pos+step))];
+    if(!nx) return;
+    stopSeq(); playSeq = [nx]; cur = { item: nx, name: nx.a };
+    au.src = src(nx.a); pTitle.textContent = nx.t; pPos.textContent = nx.z;
+    markFile(); au.play().catch(function(){});
+  }
+  var pp = document.getElementById('pp');
+  pp.onclick = function(){ if(!au.src) return; if(au.paused){ au.play(); playing=true; } else { au.pause(); playing=false; } };
+  document.getElementById('prev').onclick = function(){ jump(-1); };
+  document.getElementById('next').onclick = function(){ jump(1); };
+  au.addEventListener('ended', function(){
+    if(!playSeq) return;
+    while(playSeq[0] !== cur && playSeq.length) playSeq.shift();
+    playSeq.shift();
+    if(!playSeq.length){ stopSeq(); pPos.textContent = '播放完毕'; playing=false; markFile(); return; }
+    var nx = playSeq[0];
+    cur = { item: nx, name: nx.a };
+    au.src = src(nx.a);
+    pTitle.textContent = nx.t; pPos.textContent = nx.z;
+    playIdx++;
+    markFile();
+    au.play().catch(function(){});
+    if(nx._i % 12 === 0) {
+      var card = list.querySelector('.card[data-i="'+nx._i+'"]');
+      if(card) card.scrollIntoView({block:'center', behavior:'smooth'});
+    }
+  });
+  document.getElementById('playAll').onclick = function(){
+    var vis = [], s = q.value.trim();
+    var cats = activeCat==='fav' ? ['fav'] : activeCat ? [activeCat] : CATS.map(function(c){return c.k;});
+    cats.forEach(function(k){ (byCat[k]||[]).forEach(function(it){ if(match(it,s)) vis.push(it); }); });
+    if(!vis.length) return;
+    stopSeq(); playSeq = vis.slice(); playIdx = 0;
+    var first = playSeq[0];
+    cur = { item: first, name: first.a };
+    au.src = src(first.a); pTitle.textContent = first.t; pPos.textContent = first.z;
+    player.classList.add('show'); playing = true; markFile();
+    au.play().catch(function(){});
+  };
+  document.getElementById('stop').onclick = function(){
+    stopSeq(); au.pause(); au.currentTime = 0; playing=false;
+    pPos.textContent='已停止'; player.classList.remove('show');
+  };
+  render();
+})();
+</script>
+</body>
+</html>
