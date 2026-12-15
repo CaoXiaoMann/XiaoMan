@@ -39,6 +39,8 @@ DOMAIN-SUFFIX,cloudclientservices.googleapis.com
 DOMAIN-SUFFIX,content-googleapis.googleapis.com
 DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,deepmind.google
+DOMAIN-SUFFIX,gemini.ai
+DOMAIN-SUFFIX,gemini.com
 DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,gemini.gstatic.com
