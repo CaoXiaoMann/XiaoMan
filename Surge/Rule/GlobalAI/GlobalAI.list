@@ -141,12 +141,10 @@ PROCESS-NAME,chatgpt
 # ========== Meta AI ==========
 DOMAIN,meta-ohttp-config-prod.fastly-edge.com
 DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
-DOMAIN,production.museai.com
 DOMAIN-SUFFIX,atmeta.com
 DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,llamameta.net
 DOMAIN-SUFFIX,meta.ai
-DOMAIN-SUFFIX,muse.ai
 DOMAIN-SUFFIX,ollama.com
 
 # ========== Midjourney ==========
