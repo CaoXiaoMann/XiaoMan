@@ -4,7 +4,7 @@
 # REPO: https://magicrule.pages.dev
 # UPDATED: 2026-10-16 22:29:30
 # DOMAIN: 0
-# DOMAIN-SUFFIX: 552
+# DOMAIN-SUFFIX: 558
 # DOMAIN-KEYWORD: 2
 # IP-CIDR: 36
 # IP-ASN: 1
@@ -485,6 +485,12 @@ DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,midentsolutions.com
 DOMAIN-SUFFIX,mobilefacebook.com
 DOMAIN-SUFFIX,moneywithfacebook.com
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,muse.com
+DOMAIN-SUFFIX,muse.video
+DOMAIN-SUFFIX,museai.com
+DOMAIN-SUFFIX,museapi.com
+DOMAIN-SUFFIX,museimage.ai
 DOMAIN-SUFFIX,myfbfans.com
 DOMAIN-SUFFIX,nbabot.net
 DOMAIN-SUFFIX,newsfeed.com
