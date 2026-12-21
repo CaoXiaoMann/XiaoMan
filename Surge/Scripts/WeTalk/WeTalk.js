@@ -24,6 +24,10 @@ const MAX_VIDEO = 5;
 const VIDEO_DELAY = 8000;
 const ACCOUNT_GAP = 3500;
 
+// 模块参数：capture 抓包开关（Surge 模块通过 $argument 传入，形如 "capture=false"）
+const __argRaw = (typeof $argument !== 'undefined' && $argument) ? String($argument) : '';
+const captureEnabled = !/capture\s*=\s*false/i.test(__argRaw);
+
 const IOS_VERSIONS = ['17.5.1','17.6.1','17.4.1','17.2.1','16.7.8','17.6','17.3.1','18.0.1','17.1.2','16.6.1'];
 const IOS_SCALES = ['2.00','3.00','3.00','2.00','3.00'];
 const IPHONE_MODELS = ['iPhone14,3','iPhone13,3','iPhone15,3','iPhone16,1','iPhone14,7','iPhone13,2','iPhone15,2','iPhone12,1'];
@@ -377,7 +381,10 @@ function runAccount(acc, index, total) {
 }
 
 // 通过判断全局 $request 来确认当前处于“抓包重写模式”还是“定时任务模式”
-if (typeof $request !== 'undefined' && $request) {
+if (typeof $request !== 'undefined' && $request && !captureEnabled) {
+  // 抓包开关关闭：直接放行，不处理任何请求
+  $.done({});
+} else if (typeof $request !== 'undefined' && $request) {
   const paramsRaw = parseRawQuery($request.url);
   const headersMap = normalizeHeaderNameMap($request.headers || {});
   let baseUA = '';
