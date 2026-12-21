@@ -5,7 +5,7 @@
 #!author=mickeu
 #!category=mickeu
 #!arguments=capture:true,PingMePolicy:Proxy,cron:0 */3 * * *
-#!arguments-desc=\n📌 参数说明\n\n1️⃣ capture 抓Cookie开关\n默认 true 开启抓参；设 false 关闭抓参\n\n2️⃣ PingMePolicy PingMe流量策略\n指定 api.pingmeapp.net 请求走哪个策略组（如 PROXY / AIGC / DIRECT）\n默认 Proxy\n\n3️⃣ cron 签到定时\ncron 表达式，默认 "0 */3 * * *"（每3小时）\n\n每运行一次签到脚本自动生成随机设备ID防检测\n\n修改者：mickeu
+#!arguments-desc=\n📌 参数说明\n\n1️⃣ capture 抓Cookie开关\n默认 true 开启抓参；设 false 关闭抓参\n\n2️⃣ PingMePolicy PingMe流量策略\n指定 api.pingmeapp.net 请求走哪个策略组（如 Proxy / AIGC / DIRECT）\n默认 Proxy\n\n3️⃣ cron 签到定时\ncron 表达式，默认 "0 */3 * * *"（每3小时）\n\n每运行一次签到脚本自动生成随机设备ID防检测\n\n修改者：mickeu
 
 [Rule]
 DOMAIN-SUFFIX,api.pingmeapp.net,{{{PingMePolicy}}}
