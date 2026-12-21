@@ -286,35 +286,68 @@ function runAccount(acc, index, total) {
   let checkInStr = "签×";
   let videoCount = 0;
 
-  // 借助 Env.js 的 $.http.get 抹平底层抓取差异
-  const RETRY_DELAY = 3000;
+  // 任务时间预算：面板(generic) 165s / cron 285s，避免超时被强制终止
+  const taskDeadline = Date.now() + ((typeof $script !== 'undefined' && $script.type === 'generic') ? 165000 : 285000);
   msgs.push(`▶️ 开始执行... (伪装IP: ${fakeIp})`);
 
-  function fetchApi(path, useFakeId, retry) {
-    retry = (retry === undefined) ? 3 : retry;
+  // 参考 PingMe：仅网络类错误才重试，HTTP/业务失败不重试；
+  // 视频奖励重试 1 次，查询/签到重试 2 次；原生请求未确认结束时绝不重试（防重复签到）。
+  async function fetchApi(path, useFakeId) {
     const overrideId = useFakeId ? fakeDeviceId : null;
-    const options = {
-      url: buildUrl(path, acc.capture, overrideId),
-      headers: headers,
-      timeout: 5000
-    };
-
-    return $.http.get(options).catch(err => {
-      const m = (err && (err.error || String(err))) || '';
-      if (retry > 0) {
-        msgs.push(`⚠️ ${path} 网络不佳，正在重试 (还剩 ${retry} 次)...`);
-        return $.wait(RETRY_DELAY).then(() => fetchApi(path, useFakeId, retry - 1));
+    const url = buildUrl(path, acc.capture, overrideId);
+    const retryablePath = path === 'queryBalanceAndBonus' || path === 'checkIn' || path === 'videoBonus';
+    const maxRetries = ($.isSurge() && retryablePath) ? (path === 'videoBonus' ? 1 : 2) : 0;
+    let retries = 0;
+    const fail = reason => new Error(`${path}：${reason}（已重试 ${retries} 次）`);
+    for (;;) {
+      if (taskDeadline - Date.now() < 22000) throw fail('任务时间预算不足，停止请求');
+      try {
+        if (!$.isSurge()) return await $.http.get({url, headers, timeout: 20000});
+        return await new Promise((resolve, reject) => {
+          let settled = false;
+          const timer = setTimeout(() => { if (settled) return; settled = true; reject({unsafeToRetry: true}); }, 22000);
+          try {
+            $httpClient.get({url, headers, timeout: 20}, (error, response, body) => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              if (error) reject({transport: true, error});
+              else resolve(Object.assign({}, response, {body}));
+            });
+          } catch (_) {
+            settled = true;
+            clearTimeout(timer);
+            reject({unsafeToRetry: true});
+          }
+        });
+      } catch (err) {
+        if (err && err.unsafeToRetry) throw fail('原生请求未确认结束，停止任务且不重试');
+        const text = String((err && (err.error || err.message)) || err);
+        const networkError = /timed?\s*out|timeout|connection[\s_-]*(?:was[\s_-]*)?(?:closed|reset|lost|aborted)|network connection was lost|socket hang up|ECONNRESET|ETIMEDOUT|ECONNABORTED|NSURLErrorDomain[^\n]*(?:-1001|-1005)/i.test(text);
+        if (!(err && err.transport && networkError) || retries >= maxRetries) {
+          throw fail(networkError ? '网络超时或连接中断' : '请求失败（不重试）');
+        }
+        const delay = (retries + 1) * 1000;
+        if (taskDeadline - Date.now() < delay + 22000) throw fail('任务时间预算不足，停止重试');
+        msgs.push(`⚠️ ${path} 网络不佳，${delay}ms 后重试（第 ${retries + 1}/${maxRetries} 次）`);
+        await new Promise(r => setTimeout(r, delay));
+        retries++;
       }
-      throw err;
-    });
+    }
   }
 
   function doVideoLoop(count) {
     let i = 0;
+    const t0 = Date.now();
+    const VIDEO_BUDGET_MS = 150000;
     function next() {
       if (i >= count) return Promise.resolve();
       return new Promise(resolve => {
         setTimeout(() => {
+          if (Date.now() - t0 > VIDEO_BUDGET_MS) {
+            msgs.push('⏹ 视频奖励已达总时长上限，提前结束');
+            return resolve();
+          }
           i++;
           fetchApi('videoBonus', true).then(res => {
             try {
@@ -375,7 +408,7 @@ function runAccount(acc, index, total) {
     } catch (e) {}
     return { detail: msgs.join('\n'), initialBal, finalBal, checkInStr, videoCount };
   }).catch(err => {
-    msgs.push(`❌ 异常：${err.error || String(err)}`);
+    msgs.push(`❌ 异常：${(err && (err.message || err.error)) || String(err)}`);
     return { detail: msgs.join('\n'), initialBal, finalBal: "错误", checkInStr: "签×", videoCount };
   });
 }
