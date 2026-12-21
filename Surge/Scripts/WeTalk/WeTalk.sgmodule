@@ -4,7 +4,7 @@
 #!system=ios
 #!author=ZenmoFeiShi（怎么肥事）/ Surge 适配：XiaoMan
 #!category=XiaoMan
-#!arguments=capture:true,WeTalkPolicy:Proxy,cron:20 8 * * *
+#!arguments=capture:true,WeTalkPolicy:PROXY,cron:20 8 * * *
 #!arguments-desc=\n📌 参数说明\n\n1️⃣ capture 抓 Cookie 开关\n默认 true 开启抓参；设 false 关闭抓参（不再处理任何请求）\n\n2️⃣ WeTalkPolicy WeTalk 流量策略\n指定 api.wetalkapp.com 请求走哪个策略组（如 Proxy / 国外媒体 / AIGC / DIRECT）\n默认 Proxy\n\n3️⃣ cron 签到定时\ncron 表达式，默认 20 8 * * *（每天 08:20）\n⚠️ 参数值不能含英文逗号；如需每天两次，请直接编辑模块正文的 cronexp，把小时写成 8 和 20 两个值\n\n安装后打开一次 WeTalk 触发抓包，账号自动入库；之后由定时任务或面板执行签到
 
 [Rule]
