@@ -2,7 +2,7 @@
 #!desc=WeTalk 签到 + 视频奖励：抓Cookie入库 + 定时自动签到 + 面板手动执行\n脚本多环境通用（Surge/Loon/QX/Egern），此处为 Surge 适配版\n默认每天 08:20、20:20 各跑一次
 #!icon=https://play-lh.googleusercontent.com/5ZrUOlwaiR80ExEfuakPVmDeOkXYSwbdv_BisCpt_wd6SLV6NZQyY2LuAcEnK32v2q1eWU8Ga40lBxwH7QGI=w480-h960-rw
 #!system=ios
-#!author=ZenmoFeiShi（怎么肥事）\nSurge 适配：XiaoMan
+#!author=ZenmoFeiShi（怎么肥事）/ Surge 适配：XiaoMan
 #!category=XiaoMan
 #!arguments=WeTalkPolicy:Proxy
 #!arguments-desc=\n📌 参数说明\n\nWeTalkPolicy\n指定 api.wetalkapp.com 请求走哪个策略组\n默认 Proxy（你配置里的自定义策略组）\n可填：Proxy / 国外媒体 / AIGC / PROXY / DIRECT 等
