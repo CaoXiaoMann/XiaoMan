@@ -44,6 +44,8 @@ DOMAIN-SUFFIX,gemini.com
 DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,gemini.gstatic.com
+# 覆盖所有 Gemini 相关域名（gemini-api / gemini.googleapis.com / gemini.google.dev / gemini.workspace 等）
+DOMAIN-KEYWORD,gemini
 DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,makersuite.google.com
