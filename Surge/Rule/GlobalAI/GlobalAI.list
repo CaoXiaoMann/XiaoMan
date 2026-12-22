@@ -212,12 +212,16 @@ DOMAIN-SUFFIX,ciciai.com
 DOMAIN-SUFFIX,civitai.com
 DOMAIN-SUFFIX,crewai.com
 DOMAIN-SUFFIX,deepinfra.com
+DOMAIN-SUFFIX,fal.ai
+DOMAIN-SUFFIX,fal.run
 DOMAIN-SUFFIX,fireworks.ai
 DOMAIN-SUFFIX,hailuoai.com
+DOMAIN-SUFFIX,modal.com
 DOMAIN-SUFFIX,replicate.com
+DOMAIN-SUFFIX,runpod.io
 DOMAIN-SUFFIX,together.ai
+DOMAIN-SUFFIX,vast.ai
 DOMAIN-SUFFIX,xingyeai.com
-
 # ========== Cursor ==========
 DOMAIN-SUFFIX,cursor-cdn.com
 DOMAIN-SUFFIX,cursor.com
@@ -256,6 +260,20 @@ DOMAIN,hunyuan.tencentcloudapi.com
 DOMAIN,qianfan.baidubce.com
 DOMAIN,yiyan.baidu.com
 DOMAIN-SUFFIX,hunyuan.tencent.com
+
+# ========== AI 工具/应用 ==========
+DOMAIN-SUFFIX,ai21.com
+DOMAIN-SUFFIX,chatbotarena.ai
+DOMAIN-SUFFIX,cherrystudio.ai
+DOMAIN-SUFFIX,jan.ai
+DOMAIN-SUFFIX,krea.ai
+DOMAIN-SUFFIX,librechat.ai
+DOMAIN-SUFFIX,luma.ai
+DOMAIN-SUFFIX,merlin.foyer.work
+DOMAIN-SUFFIX,monica.im
+DOMAIN-SUFFIX,openwebui.com
+DOMAIN-SUFFIX,playground.ai
+DOMAIN-SUFFIX,upstage.ai
 
 # ========== 其他 ==========
 DOMAIN,api.cloudflare.com
