@@ -4,8 +4,8 @@
  * 特性：同语言自动跳过 / 15 分钟引擎冷却 / 最近 3 视频本地缓存 / 18 秒超时保底 / Google 错行拦截
  */
 
-const CACHE_KEY = "yt_sub_cache_v7";
-const COOLDOWN_KEY = "yt_sub_cooldown_v7";
+const CACHE_KEY = "yt_sub_cache_v8";
+const COOLDOWN_KEY = "yt_sub_cooldown_v8";
 const CACHE_MAX_ITEMS = 3;
 const COOLDOWN_MS = 15 * 60 * 1000;
 const TIME_BUDGET_MS = 18000;
