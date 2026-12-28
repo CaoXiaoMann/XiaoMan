@@ -4,8 +4,8 @@
  * 特性：同语言自动跳过 / 15 分钟引擎冷却 / 最近 3 视频本地缓存 / 18 秒超时保底 / Google 错行拦截
  */
 
-const CACHE_KEY = "yt_sub_cache_v8";
-const COOLDOWN_KEY = "yt_sub_cooldown_v8";
+const CACHE_KEY = "yt_sub_cache_v9";
+const COOLDOWN_KEY = "yt_sub_cooldown_v9";
 const CACHE_MAX_ITEMS = 3;
 const COOLDOWN_MS = 15 * 60 * 1000;
 const TIME_BUDGET_MS = 18000;
@@ -293,11 +293,10 @@ function buildXmlNode(item, trans) {
     if (MODE === "trans") {
       return `<s${attr}>${encodeXml((transParts[i] || "").trim())}</s>`;
     }
-    // 双语：每个 <s> 显示「原文 译文」
+    // 双语：<s> 只放原文（保持逐字时间轴），<p> 末尾换行放译文，显示成两行
     const o = (origParts[i] || "").trim();
-    const t = (transParts[i] || "").trim();
-    return `<s${attr}>${encodeXml(o)} ${encodeXml(t)}</s>`;
-  }).join("");
+    return `<s${attr}>${encodeXml(o)}</s>`;
+  }).join("") + "\n" + encodeXml(trans);
 }
 
 // ================= 2. 处理 json3 =================
